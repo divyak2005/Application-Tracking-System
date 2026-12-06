@@ -2,19 +2,24 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
+import dns from 'node:dns';
 
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 dotenv.config();
+
 
 const run = async () => {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('✅ MongoDB connected');
 
   // Delete any existing admin
-  const deleted = await User.deleteMany({ email: 'recruithubadmin@gmail.com' });
+  const deleted = await User.deleteMany({
+    email: { $in: ['recruithubadmin@gmail.com', 'ats.admin@gmail.com', 'atsadmin12@gmail.com'] },
+  });
   console.log(`🗑  Deleted ${deleted.deletedCount} existing admin record(s)`);
 
   // Hash password manually so we can verify
-  const plainPassword = 'Admin@123';
+  const plainPassword = 'ATSadmin2026';
   const hash = await bcrypt.hash(plainPassword, 10);
   console.log('🔑 New hash:', hash);
 
@@ -25,7 +30,7 @@ const run = async () => {
   // Create fresh admin
   const admin = await User.create({
     name: 'Admin User',
-    email: 'recruithubadmin@gmail.com',
+    email: 'atsadmin12@gmail.com',
     password: plainPassword,   // model pre-save hook will hash this
     role: 'admin',
     phoneNumber: '0000000000',
@@ -50,8 +55,8 @@ const run = async () => {
   }
 
   console.log('\n🎉 Admin ready:');
-  console.log('   Email:    recruithubadmin@gmail.com');
-  console.log('   Password: Admin@123');
+  console.log('   Email:    atsadmin12@gmail.com');
+  console.log('   Password: ATSadmin2026');
   process.exit(0);
 };
 

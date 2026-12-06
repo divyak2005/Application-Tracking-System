@@ -17,11 +17,11 @@ const run = async () => {
   all.forEach(u => console.log(`   - ${u.email} | role: ${u.role} | hash: ${u.password?.slice(0,20)}...`));
 
   // Delete and recreate admin with fresh hash
-  await users.deleteOne({ email: 'recruithubadmin@gmail.com' });
-  const adminHash = await bcrypt.hash('Admin@123', 10);
+  await users.deleteOne({ email: 'atsadmin12@gmail.com' });
+  const adminHash = await bcrypt.hash('ATSadmin2026', 10);
   await users.insertOne({
     name: 'Admin User',
-    email: 'recruithubadmin@gmail.com',
+    email: 'atsadmin12@gmail.com',
     password: adminHash,
     role: 'admin',
     phoneNumber: '0000000000',
@@ -40,11 +40,11 @@ const run = async () => {
   });
 
   // Verify
-  const admin = await users.findOne({ email: 'recruithubadmin@gmail.com' });
-  const ok = await bcrypt.compare('Admin@123', admin.password);
+  const admin = await users.findOne({ email: 'atsadmin12@gmail.com' });
+  const ok = await bcrypt.compare('ATSadmin2026', admin.password);
   console.log(`\n✅ Admin recreated. Password check: ${ok ? 'PASS ✓' : 'FAIL ✗'}`);
-  console.log('   Email:    recruithubadmin@gmail.com');
-  console.log('   Password: Admin@123\n');
+  console.log('   Email:    atsadmin12@gmail.com');
+  console.log('   Password: ATSadmin2026\n');
 
   // Also fix any user with broken hash (double-hashed)
   const allUsers = await users.find({ role: 'user' }).toArray();

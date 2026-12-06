@@ -152,8 +152,8 @@ export const jobsData = [
 export const usersData = [
   {
     id: 1,
-    email: "recruithubadmin@gmail.com",
-    password: "admin123",
+    email: "atsadmin12@gmail.com",
+    password: "ATSadmin2026",
     role: "admin",
     name: "Admin User",
     phoneNumber: "",

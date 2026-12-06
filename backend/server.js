@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -13,6 +14,7 @@ import applicationRoutes from "./routes/applicationRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import savedJobRoutes from "./routes/savedJobRoutes.js";
 import interviewRoutes from "./routes/interviewRoutes.js";
+
 
 dotenv.config();
 
@@ -39,6 +41,8 @@ app.get("/api/health", (_req, res) => res.json({ message: "Backend Running!", ti
 app.get("/", (_req, res) => res.json({ message: "ATS Backend API v2.0" }));
 app.use((err, _req, res, _next) => res.status(500).json({ error: err.message }));
 
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const startServer = async () => {
   await connectDB();
   const server = http.createServer(app);
@@ -51,6 +55,8 @@ const startServer = async () => {
     if (err.code === "EADDRINUSE") { console.error(`Port ${PORT} in use`); process.exit(1); }
     else { console.error(err); process.exit(1); }
   });
+
+
 };
 
 startServer();
